@@ -1,0 +1,236 @@
+{% extends 'base.html' %}
+
+{% block title %}Faculty Portal | GBR Science Academy & College{% endblock %}
+
+{% block content %}
+<section class="admission-header" style="padding: 40px 0; border-bottom: 1px solid var(--border-color);">
+    <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px;">
+        <div>
+            <h1 style="font-size: 2rem; margin-bottom: 5px;">Faculty Workspace Portal</h1>
+            <p style="color: var(--text-secondary); font-size: 0.95rem;">Welcome back, {{ user.name }}!</p>
+        </div>
+        <div>
+            <span class="slide-tag" style="background-color: rgba(245, 158, 11, 0.15); color: var(--accent-gold); border-color: rgba(245, 158, 11, 0.3);"><i class="fa-solid fa-crown"></i> Administrator Session</span>
+        </div>
+    </div>
+</section>
+
+<div class="container">
+    <div class="dashboard-grid">
+        <!-- Dashboard Sidebar Nav -->
+        <aside class="dashboard-sidebar">
+            <div class="dash-user-card">
+                <div class="dash-avatar" style="border-color: var(--accent-gold); color: var(--accent-gold);">
+                    <i class="fa-solid fa-user-tie"></i>
+                </div>
+                <h3>{{ user.name }}</h3>
+                <p style="color: var(--accent-gold); font-weight: 600; font-size: 0.85rem; margin-top: 4px;">ID: {{ user.employee_id }}</p>
+                <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 2px;">{{ user.subject }}</p>
+                <span class="slide-tag" style="font-size: 0.7rem; padding: 3px 8px; margin-top: 10px;">
+                    {{ user.campus }}
+                </span>
+            </div>
+            
+            <nav class="dash-nav">
+                <div class="dash-nav-item active" data-dash-panel="panel_faculty_overview">
+                    <i class="fa-solid fa-clipboard-user"></i> Lecture Schedule
+                </div>
+                <div class="dash-nav-item" data-dash-panel="panel_db_admissions">
+                    <i class="fa-solid fa-database"></i> Registered Admissions
+                </div>
+            </nav>
+        </aside>
+        
+        <!-- Dashboard Workspace Panels -->
+        <main class="dashboard-content">
+            
+            <!-- Panel 1: Lecture Schedule & Overview -->
+            <div class="dashboard-panel active" id="panel_faculty_overview">
+                <div class="dash-stats-grid" style="grid-template-columns: repeat(3, 1fr);">
+                    <div class="dash-stat-card">
+                        <div class="dash-stat-icon" style="background-color: rgba(245,158,11,0.1); color: var(--accent-gold);"><i class="fa-solid fa-chalkboard-user"></i></div>
+                        <div class="dash-stat-info">
+                            <h4>3 Groups</h4>
+                            <p>Assigned Classes</p>
+                        </div>
+                    </div>
+                    
+                    <div class="dash-stat-card">
+                        <div class="dash-stat-icon"><i class="fa-solid fa-users"></i></div>
+                        <div class="dash-stat-info">
+                            <h4>125 Students</h4>
+                            <p>Cumulative Strength</p>
+                        </div>
+                    </div>
+                    
+                    <div class="dash-stat-card">
+                        <div class="dash-stat-icon" style="background-color: rgba(16,185,129,0.1); color: #10b981;"><i class="fa-solid fa-calendar-check"></i></div>
+                        <div class="dash-stat-info">
+                            <h4>91% Average</h4>
+                            <p>Class Attendance</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 30px; align-items: flex-start;">
+                    <!-- Schedule Table Card -->
+                    <div class="dash-card">
+                        <h3>Daily Teaching Schedule</h3>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 20px;">Your designated class schedules for morning shifts.</p>
+                        
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Class Section</th>
+                                    <th>Lecture Schedule</th>
+                                    <th>Strength</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for cls in data.classes %}
+                                    <tr>
+                                        <td style="font-weight: 600;">{{ cls.name }}</td>
+                                        <td style="color: var(--accent-cyan);">{{ cls.lecture_time }}</td>
+                                        <td>{{ cls.students_count }} Students</td>
+                                        <td><span class="grade-badge aplus" style="background-color: rgba(16, 185, 129, 0.15); color: #10b981;">Assigned</span></td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Notifications Feed -->
+                    <div class="dash-card">
+                        <h3>Faculty Announcements</h3>
+                        <div style="display: flex; flex-direction: column; gap: 15px;">
+                            {% for alert in data.notifications %}
+                                <div style="border-left: 3px solid var(--accent-gold); padding-left: 15px;">
+                                    <h4 style="font-size: 0.95rem; color: #ffffff;">{{ alert.title }}</h4>
+                                    <small style="color: var(--accent-cyan); font-size: 0.75rem; font-weight: 600;">{{ alert.date }}</small>
+                                    <p style="font-size: 0.8rem; color: var(--text-secondary); margin-top: 4px;">{{ alert.desc }}</p>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Panel 2: Registered Admissions Database -->
+            <div class="dashboard-panel" id="panel_db_admissions">
+                <div class="dash-card">
+                    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-color); padding-bottom: 12px; margin-bottom: 20px;">
+                        <h3 style="border: none; margin: 0;">Online Registrations (SQLite Database)</h3>
+                        <button class="btn btn-secondary" id="btnRefreshAdmissions" style="padding: 6px 14px; font-size: 0.75rem;">
+                            <i class="fa-solid fa-rotate"></i> Sync Database
+                        </button>
+                    </div>
+                    
+                    <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 24px;">
+                        Below are the online applications submitted by parents, queried directly from the SQLite database: <code style="color: var(--accent-cyan);">admissions.db</code>.
+                    </p>
+                    
+                    <div style="overflow-x: auto;">
+                        <table class="data-table" id="dbAdmissionsTable">
+                            <thead>
+                                <tr>
+                                    <th>Ref ID</th>
+                                    <th>Student Name</th>
+                                    <th>Father Name</th>
+                                    <th>Target Class</th>
+                                    <th>Prev School</th>
+                                    <th>Score (%)</th>
+                                    <th>Submission Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dbAdmissionsTableBody">
+                                <tr>
+                                    <td colspan="7" style="text-align: center; color: var(--text-muted); padding: 30px;">
+                                        <i class="fa-solid fa-spinner fa-spin"></i> Fetching admissions data...
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<!-- Custom script to pull data from Python API -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const tableBody = document.getElementById('dbAdmissionsTableBody');
+    const refreshBtn = document.getElementById('btnRefreshAdmissions');
+    
+    function fetchAdmissions() {
+        tableBody.innerHTML = `
+            <tr>
+                <td colspan="7" style="text-align: center; color: var(--text-muted); padding: 30px;">
+                    <i class="fa-solid fa-spinner fa-spin"></i> Syncing admissions databases...
+                </td>
+            </tr>
+        `;
+        
+        fetch('/api/admissions')
+            .then(res => {
+                if (!res.ok) throw new Error("Unauthorized or database failure");
+                return res.json();
+            })
+            .then(data => {
+                if (data.length === 0) {
+                    tableBody.innerHTML = `
+                        <tr>
+                            <td colspan="7" style="text-align: center; color: var(--text-muted); padding: 30px;">
+                                <i class="fa-solid fa-folder-open"></i> No online admissions found in the SQLite database yet.
+                            </td>
+                        </tr>
+                    `;
+                    return;
+                }
+                
+                let html = '';
+                data.forEach(row => {
+                    html += `
+                        <tr>
+                            <td style="font-weight: 700; color: var(--accent-gold);">${row.app_id}</td>
+                            <td style="font-weight: 600;">${row.student_name}</td>
+                            <td>${row.father_name}</td>
+                            <td style="color: var(--accent-cyan); font-weight: 500;">${row.grade_applied}</td>
+                            <td>${row.prev_school}</td>
+                            <td style="font-weight: 700;">${row.prev_percentage}%</td>
+                            <td style="font-size: 0.8rem; color: var(--text-muted);">${row.submission_date}</td>
+                        </tr>
+                    `;
+                });
+                tableBody.innerHTML = html;
+            })
+            .catch(err => {
+                tableBody.innerHTML = `
+                    <tr>
+                        <td colspan="7" style="text-align: center; color: #ef4444; padding: 30px;">
+                            <i class="fa-solid fa-triangle-exclamation"></i> Error loading database rows: ${err.message}
+                        </td>
+                    </tr>
+                `;
+            });
+    }
+    
+    if (tableBody) {
+        // Trigger fetch on load
+        fetchAdmissions();
+    }
+    
+    if (refreshBtn) {
+        refreshBtn.addEventListener('click', fetchAdmissions);
+    }
+    
+    // Toggle active sync on sidebar items
+    const dbItem = document.querySelector('[data-dash-panel="panel_db_admissions"]');
+    if (dbItem) {
+        dbItem.addEventListener('click', fetchAdmissions);
+    }
+});
+</script>
+{% endblock %}

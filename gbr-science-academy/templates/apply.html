@@ -1,0 +1,169 @@
+{% extends 'base.html' %}
+
+{% block title %}Apply Online | GBR Science Academy & College{% endblock %}
+
+{% block content %}
+<section class="admission-header">
+    <div class="container">
+        <h1 style="font-size: 3rem; margin-bottom: 15px;">Online Admission Portal</h1>
+        <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto; font-size: 1.1rem;">Submit your enrollment request digitally. Follow our multi-step registration wizard.</p>
+    </div>
+</section>
+
+<div class="container">
+    <div class="wizard-container">
+        <!-- Step Indicators -->
+        <div class="wizard-steps">
+            <div class="step-indicator active">
+                <div class="step-circle">1</div>
+                <div class="step-label">Student Info</div>
+            </div>
+            <div class="step-indicator">
+                <div class="step-circle">2</div>
+                <div class="step-label">Parents Info</div>
+            </div>
+            <div class="step-indicator">
+                <div class="step-circle">3</div>
+                <div class="step-label">Academic Details</div>
+            </div>
+            <div class="step-indicator">
+                <div class="step-circle">4</div>
+                <div class="step-label">Review Submit</div>
+            </div>
+        </div>
+
+        <!-- Form Wizard Form -->
+        <form id="admissionForm" action="{{ url_for('apply') }}" method="POST">
+            
+            <!-- Step 1 Panel: Student Information -->
+            <div class="wizard-panel active" id="step_1">
+                <h3 style="margin-bottom: 20px; font-size: 1.4rem; color: var(--accent-cyan);">
+                    <i class="fa-solid fa-user-tie"></i> Student Information
+                </h3>
+                <div class="form-group">
+                    <label for="student_name">Student Full Name *</label>
+                    <input type="text" id="student_name" name="student_name" class="form-control" placeholder="Enter student's full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="father_name">Father's Name *</label>
+                    <input type="text" id="father_name" name="father_name" class="form-control" placeholder="Enter father's or guardian's name" required>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                    <div class="form-group">
+                        <label for="dob">Date of Birth *</label>
+                        <input type="date" id="dob" name="dob" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="gender">Gender *</label>
+                        <select id="gender" name="gender" class="form-control" required>
+                            <option value="">Select Gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="grade_applied">Grade Applied For *</label>
+                    <select id="grade_applied" name="grade_applied" class="form-control" required>
+                        <option value="">Select Target Class</option>
+                        <option value="Pre-School">Pre-School (Montessori)</option>
+                        <option value="Primary School">Primary School (Grades 1-5)</option>
+                        <option value="Matriculation">Matriculation (Grades 9 & 10)</option>
+                        <option value="Intermediate Pre-Medical">Intermediate F.Sc Pre-Medical</option>
+                        <option value="Intermediate Pre-Engineering">Intermediate F.Sc Pre-Engineering</option>
+                        <option value="Intermediate ICS Computer Science">Intermediate ICS Computer Science</option>
+                        <option value="Cambridge O-Levels">Cambridge O-Levels</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Step 2 Panel: Parent Contact Details -->
+            <div class="wizard-panel" id="step_2">
+                <h3 style="margin-bottom: 20px; font-size: 1.4rem; color: var(--accent-cyan);">
+                    <i class="fa-solid fa-address-book"></i> Parent / Contact Information
+                </h3>
+                <div class="form-group">
+                    <label for="email">Active Email Address *</label>
+                    <input type="email" id="email" name="email" class="form-control" placeholder="parent@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Active Mobile Number *</label>
+                    <input type="tel" id="phone" name="phone" class="form-control" placeholder="+92 300 1234567" required>
+                </div>
+                <div class="form-group">
+                    <label for="cnic">Father's CNIC / National ID Card Number</label>
+                    <input type="text" id="cnic" name="cnic" class="form-control" placeholder="e.g. 42101-1234567-1">
+                </div>
+                <div class="form-group">
+                    <label for="address">Postal Home Address *</label>
+                    <textarea id="address" name="address" class="form-control" rows="3" placeholder="Enter full home address" required></textarea>
+                </div>
+            </div>
+
+            <!-- Step 3 Panel: Academic Background -->
+            <div class="wizard-panel" id="step_3">
+                <h3 style="margin-bottom: 20px; font-size: 1.4rem; color: var(--accent-cyan);">
+                    <i class="fa-solid fa-school"></i> Academic Background
+                </h3>
+                <div class="form-group">
+                    <label for="prev_school">Previous School Attended *</label>
+                    <input type="text" id="prev_school" name="prev_school" class="form-control" placeholder="Enter last school attended name" required>
+                </div>
+                <div style="display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 20px;">
+                    <div class="form-group">
+                        <label for="prev_grade">Last Class Passed *</label>
+                        <input type="text" id="prev_grade" name="prev_grade" class="form-control" placeholder="e.g. Grade 8, Grade 10" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="prev_percentage">Percentage Score / GPA *</label>
+                        <input type="number" id="prev_percentage" name="prev_percentage" class="form-control" placeholder="e.g. 85" min="0" max="100" required>
+                    </div>
+                </div>
+                
+                <div class="glow-card" style="margin-top: 24px; padding: 20px; border-color: rgba(16, 185, 129, 0.2);">
+                    <h4 style="font-size: 0.95rem; margin-bottom: 8px; color: #10b981;">
+                        <i class="fa-solid fa-circle-exclamation"></i> Upload Mocks In Admissions Office
+                    </h4>
+                    <p style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.4;">
+                        Physical copies of the student B-Form, past marks sheets, 4 recent passport photos, and parental ID CNIC documents must be verified at the registrar block to finalize registrations.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Step 4 Panel: Review & Submit -->
+            <div class="wizard-panel" id="step_4">
+                <h3 style="margin-bottom: 20px; font-size: 1.4rem; color: var(--accent-cyan);">
+                    <i class="fa-solid fa-file-shield"></i> Terms & Submission Review
+                </h3>
+                <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 20px; line-height: 1.6;">
+                    Please verify that all information entered is accurate. Submitting fake, altered, or incorrect details may lead to immediate cancellation of admission registration.
+                </p>
+                
+                <div class="glow-card" style="margin-top: 20px; padding: 24px;">
+                    <h4 style="font-size: 1.05rem; margin-bottom: 12px; color: var(--accent-gold);">
+                        <i class="fa-solid fa-list-check"></i> Next Action Deliveries:
+                    </h4>
+                    <ul style="font-size: 0.85rem; color: var(--text-secondary); display: flex; flex-direction: column; gap: 10px;">
+                        <li><i class="fa-regular fa-square-check text-cyan"></i> Obtain your registration Reference ID immediately.</li>
+                        <li><i class="fa-regular fa-square-check text-cyan"></i> Generate admission test entry cards in the mock portal.</li>
+                        <li><i class="fa-regular fa-square-check text-cyan"></i> Prepare basic Science & Mathematics modules for the tests.</li>
+                        <li><i class="fa-regular fa-square-check text-cyan"></i> The admissions board will contact your mobile within 48 hours.</li>
+                    </ul>
+                </div>
+                
+                <div style="display: flex; gap: 10px; margin-top: 24px; font-size: 0.85rem; color: var(--text-secondary); align-items: flex-start;">
+                    <input type="checkbox" id="terms" required style="margin-top: 3px; cursor: pointer;">
+                    <label for="terms" style="cursor: pointer;">I solemnly declare that all statements provided are true to the best of my knowledge and I accept GBR Science's admission policies.</label>
+                </div>
+            </div>
+
+            <!-- Wizard Control Buttons -->
+            <div class="wizard-buttons">
+                <button type="button" class="btn btn-secondary" id="btnPrev"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                <button type="button" class="btn btn-primary" id="btnNext">Next Step <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

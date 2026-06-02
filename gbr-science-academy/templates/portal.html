@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+
+{% block title %}Portal Login | GBR Science Academy & College{% endblock %}
+
+{% block content %}
+<section class="admission-header">
+    <div class="container">
+        <h1 style="font-size: 3rem; margin-bottom: 15px;">GBR Academy Web Portals</h1>
+        <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto; font-size: 1.1rem;">Access attendance dashboards, board exam schedules, teacher tools, and print fee bills.</p>
+    </div>
+</section>
+
+<div class="container">
+    <div class="portal-container">
+        <!-- Login Form Tabs -->
+        <div class="portal-tabs">
+            <div class="portal-tab active" data-portal-tab="student_login_panel">
+                <i class="fa-solid fa-graduation-cap"></i> Student Portal
+            </div>
+            <div class="portal-tab" data-portal-tab="teacher_login_panel">
+                <i class="fa-solid fa-chalkboard-user"></i> Faculty Portal
+            </div>
+        </div>
+        
+        <!-- Student Login Panel -->
+        <div class="portal-form-panel active" id="student_login_panel">
+            <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 24px; text-align: center;">
+                Log in to check marks, report sheets, class timetables, and download monthly fee challan bills.
+            </p>
+            
+            <form action="{{ url_for('portal') }}" method="POST">
+                <input type="hidden" name="role" value="student">
+                
+                <div class="form-group">
+                    <label for="student_user"><i class="fa-solid fa-user text-cyan"></i> Student Username / Roll No</label>
+                    <input type="text" id="student_user" name="username" class="form-control" placeholder="student123" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="student_pass"><i class="fa-solid fa-key text-cyan"></i> Password</label>
+                    <input type="password" id="student_pass" name="password" class="form-control" placeholder="••••••••" required>
+                </div>
+                
+                <div class="glow-card" style="padding: 15px; margin: 20px 0; border-color: rgba(14, 165, 233, 0.2); font-size: 0.8rem;">
+                    <strong style="color: var(--accent-cyan);"><i class="fa-solid fa-circle-info"></i> Mock Credentials:</strong>
+                    <br>Username: <strong style="color: #ffffff;">student123</strong>
+                    <br>Password: <strong style="color: #ffffff;">gbrscience</strong>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Access Student Workspace</button>
+            </form>
+        </div>
+        
+        <!-- Faculty Login Panel -->
+        <div class="portal-form-panel" id="teacher_login_panel">
+            <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 24px; text-align: center;">
+                Log in to record lecture schedules, award term marks, track class strengths, and view database registrations.
+            </p>
+            
+            <form action="{{ url_for('portal') }}" method="POST">
+                <input type="hidden" name="role" value="teacher">
+                
+                <div class="form-group">
+                    <label for="teacher_user"><i class="fa-solid fa-user-tie text-gold"></i> Teacher Username / Employee ID</label>
+                    <input type="text" id="teacher_user" name="username" class="form-control" placeholder="teacher123" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="teacher_pass"><i class="fa-solid fa-key text-gold"></i> Password</label>
+                    <input type="password" id="teacher_pass" name="password" class="form-control" placeholder="••••••••" required>
+                </div>
+                
+                <div class="glow-card" style="padding: 15px; margin: 20px 0; border-color: rgba(245, 158, 11, 0.2); font-size: 0.8rem;">
+                    <strong style="color: var(--accent-gold);"><i class="fa-solid fa-circle-info"></i> Mock Credentials:</strong>
+                    <br>Username: <strong style="color: #ffffff;">teacher123</strong>
+                    <br>Password: <strong style="color: #ffffff;">gbrscience</strong>
+                </div>
+                
+                <button type="submit" class="btn btn-gold" style="width: 100%;">Access Faculty Workspace</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

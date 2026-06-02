@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}Admin Login | G.B.R Science Academy{% endblock %}
+
+{% block content %}
+<section class="admission-header">
+    <div class="container">
+        <h1 style="font-size: 2.5rem; margin-bottom: 10px;">GBR Faculty Workspace</h1>
+        <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto; font-size: 1rem;">Log in to manage database registrations and post dynamic notice board publications.</p>
+    </div>
+</section>
+
+<div class="container">
+    <div class="portal-container" style="max-width: 420px; border-color: var(--accent-gold);">
+        <h3 style="text-align: center; margin-bottom: 24px; color: var(--accent-gold);">
+            <i class="fa-solid fa-lock"></i> Administration Access
+        </h3>
+        
+        <form action="{{ url_for('admin') }}" method="POST">
+            <input type="hidden" name="login_form" value="1">
+            
+            <div class="form-group">
+                <label for="username"><i class="fa-solid fa-user text-gold"></i> Admin Username</label>
+                <input type="text" id="username" name="username" class="form-control" placeholder="admin" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="password"><i class="fa-solid fa-key text-gold"></i> Password</label>
+                <input type="password" id="password" name="password" class="form-control" placeholder="••••••••" required>
+            </div>
+            
+            <div class="glow-card" style="padding: 12px; margin: 20px 0; border-color: rgba(251,191,36,0.2); font-size: 0.8rem;">
+                <strong style="color: var(--accent-gold);"><i class="fa-solid fa-circle-info"></i> Admin Credentials:</strong>
+                <br>Username: <strong style="color: #ffffff;">admin</strong>
+                <br>Password: <strong style="color: #ffffff;">gbrscience</strong>
+            </div>
+            
+            <button type="submit" class="btn btn-gold" style="width: 100%;">Access Admin Dashboard</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

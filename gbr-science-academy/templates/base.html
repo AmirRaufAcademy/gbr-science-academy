@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}G.B.R Science Academy | Gujranwala{% endblock %}</title>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- Top Info Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div>
+                <span style="margin-right: 15px;"><i class="fa-solid fa-phone text-gold"></i> Helpline: 0300-6463651 / 0345-7070040</span>
+                <span><i class="fa-solid fa-location-dot text-gold"></i> Jinnah Road Gujranwala</span>
+            </div>
+            <div class="top-bar-links">
+                <a href="https://wa.me/923006463651" target="_blank" style="color: #10b981; font-weight: 700;">
+                    <i class="fa-brands fa-whatsapp"></i> WhatsApp Chat
+                </a>
+                <a href="{{ url_for('admin') }}"><i class="fa-solid fa-user-shield"></i> Admin Panel</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation Bar -->
+    <header class="main-header">
+        <div class="container navbar">
+            <a href="{{ url_for('index') }}" class="logo">
+                <span class="logo-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+                <span class="blue">G.B.R</span>&nbsp;<span class="gold">Science Academy</span>
+            </a>
+            
+            <nav class="nav-menu">
+                <div class="nav-item">
+                    <a href="{{ url_for('index') }}#introduction" class="nav-link">Introduction</a>
+                </div>
+                <div class="nav-item">
+                    <a href="{{ url_for('index') }}#classes" class="nav-link">Classes Offered</a>
+                </div>
+                <div class="nav-item">
+                    <a href="{{ url_for('index') }}#faculty" class="nav-link">Our Faculty</a>
+                </div>
+                <div class="nav-item">
+                    <a href="{{ url_for('index') }}#notices" class="nav-link">Notice Board</a>
+                </div>
+                <div style="margin-left: 20px;">
+                    <a href="https://wa.me/923006463651" target="_blank" class="btn btn-gold" style="padding: 8px 18px; font-size: 0.85rem;">
+                        <i class="fa-solid fa-comments"></i> WhatsApp Support
+                    </a>
+                </div>
+            </nav>
+            
+            <!-- Mobile Menu Toggle -->
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fa-solid fa-bars-staggered" style="color: var(--accent-gold);"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer Sidebar -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <div class="mobile-sidebar" id="mobileSidebar">
+        <div class="sidebar-close" id="sidebarClose"><i class="fa-solid fa-xmark"></i></div>
+        <div class="sidebar-links">
+            <a href="{{ url_for('index') }}#introduction" class="sidebar-link"><i class="fa-solid fa-circle-info"></i> Introduction</a>
+            <a href="{{ url_for('index') }}#classes" class="sidebar-link"><i class="fa-solid fa-book-open"></i> Classes Offered</a>
+            <a href="{{ url_for('index') }}#faculty" class="sidebar-link"><i class="fa-solid fa-chalkboard-user"></i> Our Faculty</a>
+            <a href="{{ url_for('index') }}#notices" class="sidebar-link"><i class="fa-solid fa-bullhorn"></i> Notice Board</a>
+            <a href="https://wa.me/923006463651" target="_blank" class="sidebar-link" style="color: #10b981;"><i class="fa-brands fa-whatsapp"></i> Contact WhatsApp</a>
+            <a href="{{ url_for('admin') }}" class="sidebar-link" style="color: var(--accent-gold);"><i class="fa-solid fa-lock"></i> Admin Panel</a>
+        </div>
+    </div>
+
+    <!-- Alert Notifications (Flask Flash) -->
+    <div class="container" style="margin-top: 20px; z-index: 50; position: relative;">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div style="background-color: {% if category == 'success' %}rgba(16, 185, 129, 0.15){% elif category == 'danger' %}rgba(239, 68, 68, 0.15){% else %}rgba(59, 130, 246, 0.15){% endif %};
+                                border: 1px solid {% if category == 'success' %}#10b981{% elif category == 'danger' %}#ef4444{% else %}#3b82f6{% endif %};
+                                color: {% if category == 'success' %}#10b981{% elif category == 'danger' %}#ef4444{% else %}#3b82f6{% endif %};
+                                padding: 15px 20px; border-radius: 8px; margin-bottom: 15px; font-weight: 500; display: flex; align-items: center; gap: 10px;">
+                        <i class="fa-solid {% if category == 'success' %}fa-circle-check{% elif category == 'danger' %}fa-triangle-exclamation{% else %}fa-circle-info{% endif %}"></i>
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <!-- Page Specific Content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Global Footer -->
+    <footer style="background-color: #030712; border-top: 2px solid var(--border-color); padding: 60px 0 20px 0; font-size: 0.9rem; color: var(--text-secondary); margin-top: 80px;">
+        <div class="container" style="display: grid; grid-template-columns: 1.2fr 0.8fr 1fr; gap: 40px; margin-bottom: 40px;">
+            <div>
+                <a href="{{ url_for('index') }}" class="logo" style="font-size: 1.4rem;">
+                    <span class="logo-icon"><i class="fa-solid fa-graduation-cap"></i></span>
+                    <span class="blue">G.B.R</span>&nbsp;<span class="gold">Science Academy</span>
+                </a>
+                <p style="margin-top: 15px; line-height: 1.6; font-size: 0.85rem;">Expert coaching for Matric, Inter & Graduation by qualified professionals. We empower students in Gujranwala with scientific depth, board mock prep, and individual care.</p>
+            </div>
+            
+            <div>
+                <h3 style="color: #ffffff; font-size: 1.1rem; margin-bottom: 15px; position: relative;">Quick Links</h3>
+                <ul style="display: flex; flex-direction: column; gap: 8px; font-size: 0.85rem;">
+                    <li><a href="#introduction"><i class="fa-solid fa-caret-right text-gold"></i> Introduction</a></li>
+                    <li><a href="#classes"><i class="fa-solid fa-caret-right text-gold"></i> Classes Offered</a></li>
+                    <li><a href="#faculty"><i class="fa-solid fa-caret-right text-gold"></i> Faculty</a></li>
+                    <li><a href="#notices"><i class="fa-solid fa-caret-right text-gold"></i> Live Notice Board</a></li>
+                </ul>
+            </div>
+            
+            <div>
+                <h3 style="color: #ffffff; font-size: 1.1rem; margin-bottom: 15px; position: relative;">Contact Details</h3>
+                <ul style="display: flex; flex-direction: column; gap: 12px; font-size: 0.85rem;">
+                    <li>
+                        <i class="fa-solid fa-location-dot text-gold" style="margin-right: 8px;"></i>
+                        <span>Jinnah Road, Zain Public School Gujranwala, Pakistan.</span>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-phone text-gold" style="margin-right: 8px;"></i>
+                        <span>0300-6463651 / 0345-7070040</span>
+                    </li>
+                    <li>
+                        <i class="fa-solid fa-envelope text-gold" style="margin-right: 8px;"></i>
+                        <span>rizwanchowdry@gmail.com</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="container" style="border-top: 1px solid rgba(255,255,255,0.05); padding-top: 20px; display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem;">
+            <p>&copy; 2026 G.B.R Science Academy Gujranwala. All Rights Reserved.</p>
+            <p>Administered by <a href="{{ url_for('admin') }}" class="text-gold" style="font-weight: 700;">G.B.R Admin Panel</a></p>
+        </div>
+    </footer>
+
+    <!-- Core Interactive Scripts -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

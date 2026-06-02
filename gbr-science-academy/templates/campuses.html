@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+
+{% block title %}Our Campuses | GBR Science Academy & College{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="admission-header">
+    <div class="container">
+        <h1 style="font-size: 3rem; margin-bottom: 15px;">Our Purpose-Built Campuses</h1>
+        <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto; font-size: 1.1rem;">Explore our state-of-the-art branch networks, purpose-built classroom infrastructures, and research laboratories.</p>
+    </div>
+</section>
+
+<!-- Campuses Display Grid -->
+<section class="container campuses-grid">
+    <!-- Campus 1 -->
+    <div class="campus-card">
+        <!-- Campus Image (Fallback colorful gradient placeholder matching deep styles) -->
+        <div class="campus-img" style="background: linear-gradient(135deg, #0f172a 0%, #0369a1 100%); display: flex; align-items: center; justify-content: center;">
+            <div style="text-align: center; color: #ffffff; padding: 20px;">
+                <i class="fa-solid fa-hotel" style="font-size: 3.5rem; color: var(--accent-gold); margin-bottom: 10px;"></i>
+                <h3 style="font-size: 1.6rem;">MAIN CAMPUS</h3>
+                <p style="color: var(--text-secondary); font-size: 0.85rem;">Gulshan-e-Iqbal, Karachi</p>
+            </div>
+        </div>
+        
+        <div class="campus-content">
+            <span class="slide-tag" style="margin-bottom: 12px;">Co-Educational & Cambridge</span>
+            <h3>GBR Main Campus Network</h3>
+            <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6;">Our primary hub, housing Montessori layers, primary schools, Matric modules, and Cambridge O/A Levels. Boasts full sports fields, a massive auditorium, and computerized science stations.</p>
+            
+            <div class="campus-features-list">
+                <div><i class="fa-solid fa-circle-check text-cyan"></i> Multi-level Library</div>
+                <div><i class="fa-solid fa-circle-check text-cyan"></i> Robotics Innovation Cell</div>
+                <div><i class="fa-solid fa-circle-check text-cyan"></i> Basketball & Sports Grounds</div>
+                <div><i class="fa-solid fa-circle-check text-cyan"></i> Audio-Visual Lecture Halls</div>
+            </div>
+            
+            <div style="border-top: 1px solid var(--border-color); padding-top: 20px; margin-top: 20px; font-size: 0.85rem; color: var(--text-secondary);">
+                <p style="margin-bottom: 8px;"><i class="fa-solid fa-map-pin text-cyan"></i> GBR Main Building, Block 5, Gulshan-e-Iqbal, Karachi.</p>
+                <p><i class="fa-solid fa-phone text-cyan"></i> Phone: +92 (21) 3498-GBR-MAIN</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Campus 2 -->
+    <div class="campus-card">
+        <!-- Campus Image (Fallback colorful gradient placeholder matching deep styles) -->
+        <div class="campus-img" style="background: linear-gradient(135deg, #090e1a 0%, #1e1b4b 100%); display: flex; align-items: center; justify-content: center;">
+            <div style="text-align: center; color: #ffffff; padding: 20px;">
+                <i class="fa-solid fa-atom" style="font-size: 3.5rem; color: var(--accent-cyan); margin-bottom: 10px;"></i>
+                <h3 style="font-size: 1.6rem;">SCIENCE COLLEGE CAMPUS</h3>
+                <p style="color: var(--text-secondary); font-size: 0.85rem;">North Nazimabad, Karachi</p>
+            </div>
+        </div>
+        
+        <div class="campus-content">
+            <span class="slide-tag" style="border-color: rgba(245, 158, 11, 0.4); color: var(--accent-gold); background-color: rgba(245, 158, 11, 0.1); margin-bottom: 12px;">Science Excellence Hub</span>
+            <h3>GBR Science College Campus</h3>
+            <p style="color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6;">A purpose-built facility dedicated to intermediate college levels (F.Sc Pre-Medical, Pre-Engineering, and ICS). Houses high-precision physics, chemistry, biology, and software labs.</p>
+            
+            <div class="campus-features-list">
+                <div><i class="fa-solid fa-circle-check text-cyan"></i> Fully Equipped Physics Lab</div>
+                <div><i class="fa-solid fa-circle-check text-cyan"></i> Chemistry Research Cell</div>
+                <div><i class="fa-solid fa-circle-check text-cyan"></i> High-Speed Computer Lab</div>
+                <div><i class="fa-solid fa-circle-check text-cyan"></i> Air-Conditioned Auditoriums</div>
+            </div>
+            
+            <div style="border-top: 1px solid var(--border-color); padding-top: 20px; margin-top: 20px; font-size: 0.85rem; color: var(--text-secondary);">
+                <p style="margin-bottom: 8px;"><i class="fa-solid fa-map-pin text-cyan"></i> Plot 4-C, Block H, North Nazimabad, Karachi (Near Board Office).</p>
+                <p><i class="fa-solid fa-phone text-cyan"></i> Phone: +92 (21) 3662-GBR-COLL</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Infrastructure Highlight Section -->
+<section style="background-color: var(--bg-secondary); padding: 80px 0; border-top: 1px solid var(--border-color);">
+    <div class="container text-center">
+        <h2 style="font-size: 2.2rem; margin-bottom: 15px;">Uncompromising Infrastructure Standards</h2>
+        <p style="color: var(--text-secondary); max-width: 650px; margin: 0 auto 50px auto; font-size: 1.05rem;">We believe learning environment dictates learning outcome. Our campuses provide unparalleled security, academic spaces, and technical support.</p>
+        
+        <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;">
+            <div class="stat-box">
+                <i class="fa-solid fa-shield-halved" style="font-size: 2rem; color: var(--accent-gold); margin-bottom: 12px;"></i>
+                <h4 style="margin-bottom: 5px;">24/7 Security</h4>
+                <p style="font-size: 0.8rem; color: var(--text-secondary);">CCTV surveillance and fully trained guards secure all exit points.</p>
+            </div>
+            
+            <div class="stat-box">
+                <i class="fa-solid fa-wifi" style="font-size: 2rem; color: var(--accent-cyan); margin-bottom: 12px;"></i>
+                <h4 style="margin-bottom: 5px;">High-Speed Wi-Fi</h4>
+                <p style="font-size: 0.8rem; color: var(--text-secondary);">Wi-Fi campuses for access to dynamic digital libraries and portals.</p>
+            </div>
+            
+            <div class="stat-box">
+                <i class="fa-solid fa-bolt" style="font-size: 2rem; color: #10b981; margin-bottom: 12px;"></i>
+                <h4 style="margin-bottom: 5px;">Uninterrupted Power</h4>
+                <p style="font-size: 0.8rem; color: var(--text-secondary);">Standby heavy power generators ensure classes run smoothly.</p>
+            </div>
+            
+            <div class="stat-box">
+                <i class="fa-solid fa-notes-medical" style="font-size: 2rem; color: #ef4444; margin-bottom: 12px;"></i>
+                <h4 style="margin-bottom: 5px;">On-Campus Clinic</h4>
+                <p style="font-size: 0.8rem; color: var(--text-secondary);">On-site nursing staff handles immediate emergency first-aid needs.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

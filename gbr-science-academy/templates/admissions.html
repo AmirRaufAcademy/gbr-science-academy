@@ -1,0 +1,150 @@
+{% extends 'base.html' %}
+
+{% block title %}Admissions & Fees | GBR Science Academy & College{% endblock %}
+
+{% block content %}
+<!-- Page Header Banner -->
+<section class="admission-header">
+    <div class="container">
+        <h1 style="font-size: 3rem; margin-bottom: 15px;">Admissions & Fee Structures</h1>
+        <p style="color: var(--text-secondary); max-width: 600px; margin: 0 auto; font-size: 1.1rem;">Explore guidelines, document checklist, fee structures, and calculate dynamic merit scholarships.</p>
+    </div>
+</section>
+
+<!-- Admissions Details & Checklist -->
+<section class="container admission-grid">
+    <div class="admission-checklist">
+        <span class="slide-tag" style="margin-bottom: 12px;">Guidelines</span>
+        <h3>How to Secure Admission</h3>
+        <p style="color: var(--text-secondary); margin-bottom: 24px;">Admissions at GBR Science Academy & College are open for the academic sessions of 2026. Parents and students are requested to read the guidelines carefully before submitting online application forms.</p>
+        
+        <div class="checklist-items">
+            <!-- Step 1 -->
+            <div class="check-item">
+                <div class="check-bullet">1</div>
+                <div class="check-text">
+                    <h4>Online Registration</h4>
+                    <p>Submit your details online via our interactive <a href="{{ url_for('apply') }}" class="text-cyan">Application Wizard</a>. Obtain your unique Application ID.</p>
+                </div>
+            </div>
+            
+            <!-- Step 2 -->
+            <div class="check-item">
+                <div class="check-bullet">2</div>
+                <div class="check-text">
+                    <h4>Admission Assessment Test</h4>
+                    <p>All candidates must undergo a basic science and analytical logic test. Tests are conducted every Saturday morning at the Main Campus.</p>
+                </div>
+            </div>
+            
+            <!-- Step 3 -->
+            <div class="check-item">
+                <div class="check-bullet">3</div>
+                <div class="check-text">
+                    <h4>Required Documents Submission</h4>
+                    <p>Submit copies of the B-Form, past academic transcripts, and parent's CNIC to the admissions office or upload mocks in the wizard.</p>
+                </div>
+            </div>
+            
+            <!-- Step 4 -->
+            <div class="check-item">
+                <div class="check-bullet">4</div>
+                <div class="check-text">
+                    <h4>Fee Clearance & Seat Allocation</h4>
+                    <p>Clear the admission challan at any partner bank branch (or print challan in the student portal) to secure your seat allotment.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Dynamic Scholarship & Fee Calculator Section -->
+    <div class="calc-card" id="calculator">
+        <span class="slide-tag" style="border-color: rgba(245, 158, 11, 0.4); color: var(--accent-gold); background-color: rgba(245, 158, 11, 0.1);">Interactive Tool</span>
+        <h3>Scholarship & Fee Calculator</h3>
+        <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 24px;">Select academic stream and previous percentage marks to calculate custom merit-scholarships and total fees dynamically.</p>
+        
+        <div class="form-group">
+            <label for="calc_grade">Select Academic Program / Grade</label>
+            <select id="calc_grade" class="form-control">
+                <option value="pre-primary">Pre-School (Montessori - Kg)</option>
+                <option value="primary" selected>Primary School (Grade 1 - 5)</option>
+                <option value="matric">Matriculation (Grade 9 & 10)</option>
+                <option value="inter-med">Intermediate F.Sc Pre-Medical</option>
+                <option value="inter-eng">Intermediate F.Sc Pre-Engineering</option>
+                <option value="inter-cs">Intermediate ICS Computer Science</option>
+                <option value="olevel">Cambridge O-Levels</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="calc_marks">Previous Academic Marks / Percentage (%)</label>
+            <input type="number" id="calc_marks" class="form-control" placeholder="Enter percentage, e.g. 92" min="0" max="100" value="85">
+            <small style="color: var(--text-muted); font-size: 0.75rem; margin-top: 4px; display: block;">
+                Note: 95%+ gets 100% Tuition Waiver | 90%+ gets 50% | 80%+ gets 25% | 70%+ gets 10%
+            </small>
+        </div>
+        
+        <!-- Live Fee Breakdown Output -->
+        <div class="calc-breakdown">
+            <h4 style="font-size: 1.05rem; margin-bottom: 15px; color: #ffffff; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 6px;">Billing Summary Estimator</h4>
+            
+            <div class="breakdown-row">
+                <span>Standard Monthly Tuition Fee:</span>
+                <span id="breakdown_base" style="font-weight: 600;">Rs. 0</span>
+            </div>
+            
+            <div class="breakdown-row">
+                <span>Merit Scholarship Discount:</span>
+                <span id="breakdown_scholarship" style="font-weight: 600; color: #10b981;">Rs. 0</span>
+            </div>
+            
+            <div class="breakdown-row" style="border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 10px; margin-bottom: 10px;">
+                <span>Net Monthly Tuition Fee:</span>
+                <span id="breakdown_net" style="font-weight: 700; color: var(--accent-cyan);">Rs. 0</span>
+            </div>
+            
+            <div class="breakdown-row">
+                <span>One-Time Admission Fee:</span>
+                <span id="breakdown_admission" style="font-weight: 600;">Rs. 0</span>
+            </div>
+            
+            <div class="breakdown-row">
+                <span>Security Deposit (Refundable):</span>
+                <span id="breakdown_security" style="font-weight: 600;">Rs. 0</span>
+            </div>
+            
+            <div class="breakdown-row total">
+                <span>Total Admission Billing:</span>
+                <span id="breakdown_total" style="color: var(--accent-gold);">Rs. 0</span>
+            </div>
+        </div>
+        
+        <div style="margin-top: 24px;">
+            <a href="{{ url_for('apply') }}" class="btn btn-primary" style="width: 100%;">Proceed to Admission Form</a>
+        </div>
+    </div>
+</section>
+
+<!-- Additional Policies Info -->
+<section style="background-color: var(--bg-secondary); padding: 80px 0; border-top: 1px solid var(--border-color);">
+    <div class="container" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px;">
+        <div class="glow-card">
+            <div style="font-size: 2rem; color: var(--accent-gold); margin-bottom: 15px;"><i class="fa-solid fa-clock-rotate-left"></i></div>
+            <h4 style="font-size: 1.15rem; margin-bottom: 10px;">Submission Deadlines</h4>
+            <p style="color: var(--text-secondary); font-size: 0.9rem;">Applications must be submitted by the end of June 2026. Standard entry tests commence every Saturday morning. Late requests attract minor surcharge fees.</p>
+        </div>
+        
+        <div class="glow-card">
+            <div style="font-size: 2rem; color: var(--accent-cyan); margin-bottom: 15px;"><i class="fa-solid fa-graduation-cap"></i></div>
+            <h4 style="font-size: 1.15rem; margin-bottom: 10px;">Merit Standards</h4>
+            <p style="color: var(--text-secondary); font-size: 0.9rem;">Scholarships are reviewed at the end of each academic term. Students must maintain a minimum 80% attendance and cumulative B+ grades to retain discounts.</p>
+        </div>
+        
+        <div class="glow-card">
+            <div style="font-size: 2rem; color: #10b981; margin-bottom: 15px;"><i class="fa-solid fa-money-bill-transfer"></i></div>
+            <h4 style="font-size: 1.15rem; margin-bottom: 10px;">Refund Mechanisms</h4>
+            <p style="color: var(--text-secondary); font-size: 0.9rem;">Security deposits are 100% refundable upon student graduation or written cancellation request. Tuition fees are non-refundable after class sessions commence.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}
